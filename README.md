@@ -1,5 +1,21 @@
 # AIBARS — Artificial Intelligence Black Box and Autonomous Recovery System
 
+[**Try a recovery policy ↗**](https://balu2004naidu-hue007.github.io/#lab-fault) · [Engineering portfolio](https://balu2004naidu-hue007.github.io/)
+
+Compare temporary and persistent sensor faults with the same retry limit. The browser example uses a two-restart teaching scenario. The C++ engine checks component health before allowing operation to resume.
+
+[Validation report](docs/final_validation.md) · Run `python scripts/run_tests.py` after installing the prerequisites below.
+
+```mermaid
+flowchart TD
+ A[Telemetry] --> B[Fault diagnosis]
+ B --> C[Recovery action]
+ C --> D{Health restored?}
+ D -->|Yes| E[Resume]
+ D -->|Retry available| C
+ D -->|Limit reached| F[Safe mode]
+```
+
 **Release:** 2.3.2 — Time-configurable autonomous operations and fault-injection platform  
 **Domain:** Embedded-system resilience, explainable diagnostics, AI-assisted fault classification and autonomous recovery  
 **Execution:** Laptop/desktop; no physical hardware required  
