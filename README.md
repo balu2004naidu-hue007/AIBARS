@@ -319,3 +319,7 @@ See [docs/safety_and_limitations.md](docs/safety_and_limitations.md) and [docs/v
 ## Automatic browser launch on Windows
 
 `RUN_AIBARS_WINDOWS.bat` starts the local dashboard server with `--open-browser`. After the server is listening, it asks Windows to open the dashboard in the default browser. If Windows has no default browser handler or blocks this request, the command window prints `http://127.0.0.1:8765` for manual opening. The server remains running until Ctrl+C.
+
+## Regression coverage
+
+The Linux regression uses `python3 scripts/run_tests.py` to build the C++ engine, run CTest and exercise Python analysis and dashboard integration. The audit passed the core target and 24 Python tests. For a reproducible fault review, compare the event trail before the failure, the retry count and the health checks after restart. These are simulated events.
